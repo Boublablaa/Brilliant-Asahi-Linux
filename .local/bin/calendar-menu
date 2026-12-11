@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+offset=0
+
+while true; do
+    target_date=$(date -d "$offset month" +"%Y-%m-01")
+    month=$(date -d "$target_date" +"%m")
+    year=$(date -d "$target_date" +"%Y")
+    header=$(date -d "$target_date" +"%B %Y")
+    today_full=$(date +"%A, %d %B %Y")
+    today_day=$(date +"%-d")
+
+    if [ "$offset" -eq 0 ]; then
+        cal_grid=$(cal -m "$month" "$year" | tail -n +2 | sed -E "s/(^| )($today_day)( |$)/\1[\2]\3/")
+    else
+        cal_grid=$(cal -m "$month" "$year" | tail -n +2)
+    fi
+
+    menu_items="  Today: $today_full
+────────────────────────────
+$cal_grid
+────────────────────────────
+  Prev (←)   |   Next (→)  "
+
+    set +e
+    chosen=$(echo "$menu_items" | fuzzel --dmenu \
+        --prompt="Calendar ($header): " \
+        --width=34 \
+        --lines=10)
+    exit_code=$?
+    set -e
+
+    # Left Arrow (custom-1 = exit code 10) -> previous month
+    if [ $exit_code -eq 10 ]; then
+        offset=$((offset - 1))
+        continue
+    fi
+
+    # Right Arrow (custom-2 = exit code 11) -> next month
+    if [ $exit_code -eq 11 ]; then
+        offset=$((offset + 1))
+        continue
+    fi
+
+    # Esc or clicked outside -> exit
+    [ $exit_code -ne 0 ] && exit 0
+    [ -z "$chosen" ] && exit 0
+
+    case "$chosen" in
+        *"Next"*)   offset=$((offset + 1)) ;;
+        *"Prev"*)   offset=$((offset - 1)) ;;
+        *"Today:"*) offset=0 ;;
+        *)          exit 0 ;;
+    esac
+done
