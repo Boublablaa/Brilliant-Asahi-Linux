@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+curr_b=$(brightnessctl -m | awk -F, '{print $4}' | tr -d '%')
+curr_p=$(powerprofilesctl get 2>/dev/null || echo "balanced")
+
+options="  Brightness: 25% (Night / Eco)
+  Brightness: 50% (Indoor)
+  Brightness: 75% (Daylight)
+  Brightness: 100% (Max)
+---
+  Power: Power Saver $( [ "$curr_p" = "power-saver" ] && echo "[Active]" )
+  Power: Balanced $( [ "$curr_p" = "balanced" ] && echo "[Active]" )"
+
+chosen=$(echo "$options" | fuzzel --dmenu --prompt="Battery (${curr_b}%): " --width=36 --lines=7)
+[ -z "$chosen" ] && exit 0
+
+case "$chosen" in
+    *"25%"*)         brightnessctl set 25% >/dev/null ;;
+    *"50%"*)         brightnessctl set 50% >/dev/null ;;
+    *"75%"*)         brightnessctl set 75% >/dev/null ;;
+    *"100%"*)        brightnessctl set 100% >/dev/null ;;
+    *"Power Saver"*) powerprofilesctl set power-saver ;;
+    *"Balanced"*)    powerprofilesctl set balanced ;;
+esac
