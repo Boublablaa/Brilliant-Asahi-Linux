@@ -30,6 +30,7 @@ if [ -n "$PROFILE_DIR" ] && [ -f ~/dotfiles/firefox/userChrome.css ]; then
     cp -f ~/dotfiles/firefox/user.js "$PROFILE_DIR/user.js"
 fi
 
-sudo systemctl enable --now bluetooth 2>/dev/null || true
+sudo systemctl enable --now bluetooth power-profiles-daemon 2>/dev/null || true
+echo "options hid_apple fnmode=1" | sudo tee /etc/modprobe.d/hid_apple.conf >/dev/null
 
 echo "==> Setup complete! Reload Sway ($mod+Shift+c) or reboot."
