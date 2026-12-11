@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=YouTube
+Exec=firefox --new-tab https://youtube.com
+Type=Application
+Categories=AudioVideo;Network;

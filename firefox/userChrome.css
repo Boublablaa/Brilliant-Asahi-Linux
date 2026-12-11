@@ -1,0 +1,27 @@
+:root {
+    --toolbar-bgcolor: #11111b !important;
+    --lwt-accent-color: #11111b !important;
+    --tab-selected-bgcolor: #1e1e2e !important;
+    --urlbar-box-bgcolor: #181825 !important;
+    --urlbar-box-focus-bgcolor: #1e1e2e !important;
+    --toolbar-color: #cdd6f4 !important;
+    --lwt-text-color: #cdd6f4 !important;
+    --toolbarbutton-icon-fill: #89b4fa !important;
+}
+
+/* Clean borderless tab bar matching Waybar */
+#navigator-toolbox {
+    border-bottom: 1px solid rgba(137, 180, 250, 0.2) !important;
+    background-color: #11111b !important;
+}
+
+.tab-background[selected="true"] {
+    background-color: #1e1e2e !important;
+    border-top: 2px solid #89b4fa !important;
+}
+
+#urlbar-background {
+    background-color: #181825 !important;
+    border: 1px solid rgba(137, 180, 250, 0.25) !important;
+    border-radius: 8px !important;
+}

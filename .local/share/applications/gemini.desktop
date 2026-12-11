@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Gemini
+Exec=firefox --new-tab https://gemini.google.com
+Type=Application
+Categories=Network;WebBrowser;

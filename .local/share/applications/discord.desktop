@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Discord
+Exec=firefox --new-tab https://discord.com
+Type=Application
+Categories=Network;InstantMessaging;

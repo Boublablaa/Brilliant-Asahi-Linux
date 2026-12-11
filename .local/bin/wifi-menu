@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+# Scan and format available Wi-Fi networks
+wifi_list=$(nmcli --fields "SECURITY,SSID,BARS" device wifi list | sed 1d | sed 's/  */ /g' | sed -E "s/WPA*.?\S/ /g" | sed "s/^--/ /g" | sed "s/  //g" | sed "/--/d" | awk '!seen[$0]++')
+
+# Show list in Fuzzel
+chosen_network=$(echo -e "    Toggle Wi-Fi\n$wifi_list" | fuzzel --dmenu --prompt="Wi-Fi: " --width=35 --lines=8)
+
+# Exit if cancelled
+[ -z "$chosen_network" ] && exit
+
+if [[ "$chosen_network" == *"Toggle Wi-Fi"* ]]; then
+    state=$(nmcli -fields WIFI g)
+    if [[ "$state" =~ "enabled" ]]; then
+        nmcli radio wifi off
+    else
+        nmcli radio wifi on
+    fi
+    exit
+fi
+
+# Extract SSID (strip lock icon and signal bars)
+ssid=$(echo "$chosen_network" | sed -E 's/^[] +//' | sed -E 's/ +[▂▄▆█_]+$//')
+
+# Connect if already saved, otherwise ask for password in Fuzzel
+if nmcli -g NAME connection show | grep -qx "$ssid"; then
+    nmcli connection up id "$ssid"
+else
+    wifi_password=$(fuzzel --dmenu --password --prompt="Password for $ssid: " --width=35 --lines=0)
+    [ -n "$wifi_password" ] && nmcli device wifi connect "$ssid" password "$wifi_password"
+fi

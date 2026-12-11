@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+WALL_DIR="$HOME/Pictures/wallpapers"
+
+# List images in your wallpapers folder
+selected=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -printf "%f\n" | sort | fuzzel --dmenu --prompt="Wallpaper: " --width=35 --lines=8)
+
+# Exit if cancelled
+[ -z "$selected" ] && exit
+
+full_path="$WALL_DIR/$selected"
+
+# Save as current wallpaper symlink so Sway remembers it on reboot
+ln -sf "$full_path" "$HOME/.current_wallpaper"
+
+# Apply immediately via Sway IPC (no daemon bloat)
+swaymsg "output * bg \"$full_path\" fill"
