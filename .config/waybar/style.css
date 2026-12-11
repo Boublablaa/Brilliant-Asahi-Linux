@@ -1,8 +1,10 @@
 * {
-    font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
     font-size: 12px;
     font-weight: 500;
     border: none;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
@@ -18,28 +20,33 @@ window#waybar {
 
 #workspaces button {
     padding: 0 8px;
-    color: rgba(205, 214, 244, 0.5);
+    color: rgba(205, 214, 244, 0.45);
     background-color: transparent;
     border-radius: 8px;
-    transition: all 0.2s ease;
-}
-
-#workspaces button.focused {
-    color: #89b4fa;
-    background-color: rgba(137, 180, 250, 0.2);
+    transition: color 0.15s ease;
 }
 
 #workspaces button:hover {
     color: #cdd6f4;
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: transparent;
+    background: none;
 }
 
-#clock, #network, #battery {
+#workspaces button.focused {
+    color: #cdd6f4;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+#clock, #custom-volume, #network, #bluetooth, #battery {
     background-color: rgba(17, 17, 27, 0.55);
     color: #cdd6f4;
     padding: 2px 12px;
     border-radius: 12px;
     margin-left: 6px;
+}
+
+#network, #bluetooth {
+    color: #cdd6f4;
 }
 
 #network.disconnected {

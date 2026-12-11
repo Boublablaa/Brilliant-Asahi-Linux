@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+case "$1" in
+    up)   wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+    down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+    mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+esac
+
+# Read current volume & mute status
+vol_info=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+vol_pct=$(echo "$vol_info" | awk '{printf "%.0f", $2 * 100}')
+
+if echo "$vol_info" | grep -q "\[MUTED\]"; then
+    text=" Muted"
+elif [ "$vol_pct" -eq 0 ]; then
+    text=" 0%"
+elif [ "$vol_pct" -lt 50 ]; then
+    text=" ${vol_pct}%"
+else
+    text=" ${vol_pct}%"
+fi
+
+# Write temporary state and trigger Waybar immediately
+echo "$text" > /tmp/waybar-vol-osd
+pkill -RTMIN+8 waybar
+
+# Clear the indicator after 2 seconds (cancelling any overlapping timers)
+pkill -f "sleep 2 && rm -f /tmp/waybar-vol-osd" 2>/dev/null || true
+(sleep 2 && rm -f /tmp/waybar-vol-osd && pkill -RTMIN+8 waybar) &

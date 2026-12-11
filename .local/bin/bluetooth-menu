@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+# Check current Bluetooth power state
+power_state=$(bluetoothctl show | awk '/Powered:/ {print $2}')
+
+if [ "$power_state" = "yes" ]; then
+    toggle_option="    Turn Bluetooth Off"
+    scan_option="  Scan for New Devices (5s)"
+    # List paired/known devices with connection status
+    devices=$(bluetoothctl devices | while read -r _ mac name; do
+        if bluetoothctl info "$mac" | grep -q "Connected: yes"; then
+            echo "  $name (Connected) [$mac]"
+        else
+            echo "  $name [$mac]"
+        fi
+    done)
+    menu_items=$(printf "%s\n%s\n%s" "$toggle_option" "$scan_option" "$devices" | sed '/^$/d')
+else
+    menu_items="  Turn Bluetooth On"
+fi
+
+chosen=$(echo "$menu_items" | fuzzel --dmenu --prompt="Bluetooth: " --width=38 --lines=8)
+[ -z "$chosen" ] && exit
+
+if [[ "$chosen" == *"Turn Bluetooth On"* ]]; then
+    bluetoothctl power on
+    exit
+elif [[ "$chosen" == *"Turn Bluetooth Off"* ]]; then
+    bluetoothctl power off
+    exit
+elif [[ "$chosen" == *"Scan for New Devices"* ]]; then
+    bluetoothctl --timeout 5 scan on >/dev/null 2>&1
+    exec "$0"
+fi
+
+# Extract MAC address from brackets [XX:XX:XX:XX:XX:XX]
+mac=$(echo "$chosen" | grep -oE '\[([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\]' | tr -d '[]')
+
+if [ -n "$mac" ]; then
+    if [[ "$chosen" == *"(Connected)"* ]]; then
+        bluetoothctl disconnect "$mac"
+    else
+        bluetoothctl trust "$mac" >/dev/null 2>&1
+        bluetoothctl pair "$mac" >/dev/null 2>&1 || true
+        bluetoothctl connect "$mac"
+    fi
+fi

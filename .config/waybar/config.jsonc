@@ -7,7 +7,7 @@
     "margin-right": 10,
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["network", "battery"],
+    "modules-right": ["custom/volume", "network", "bluetooth", "battery"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -20,14 +20,31 @@
         "tooltip-format": "{:%A, %d %B %Y}"
     },
 
+    "custom/volume": {
+        "exec": "cat /tmp/waybar-vol-osd 2>/dev/null",
+        "signal": 8,
+        "interval": "once",
+        "hide-empty-text": true
+    },
+
     "network": {
-        "format-wifi": "{icon}",
+        "format-wifi": "",
         "format-ethernet": "",
-        "format-disconnected": "  ",
-        "format-icons": ["  ", "  ", "  ", "  "],
+        "format-disconnected": "  ×",
         "tooltip-format-wifi": "{essid} ({signalStrength}%)",
         "tooltip-format-disconnected": "Disconnected",
         "on-click": "~/.local/bin/wifi-menu"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-on": "",
+        "format-off": " ×",
+        "format-disabled": " ×",
+        "format-connected": "",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "Connected: {device_alias}",
+        "on-click": "~/.local/bin/bluetooth-menu"
     },
 
     "battery": {
