@@ -27,6 +27,7 @@ PROFILE_DIR=$(find ~/.config/mozilla/firefox ~/.mozilla/firefox -maxdepth 1 -nam
 if [ -n "$PROFILE_DIR" ] && [ -f ~/dotfiles/firefox/userChrome.css ]; then
     mkdir -p "$PROFILE_DIR/chrome"
     cp -f ~/dotfiles/firefox/userChrome.css "$PROFILE_DIR/chrome/userChrome.css"
+    cp -f ~/dotfiles/firefox/user.js "$PROFILE_DIR/user.js"
 fi
 
 echo "==> Setup complete! Reload Sway ($mod+Shift+c) or reboot."
