@@ -1,0 +1,17 @@
+image=/home/brilliant/.current_wallpaper
+scaling=fill
+indicator-idle-visible
+indicator-radius=95
+indicator-thickness=6
+ring-color=313244cc
+key-hl-color=89b4fa
+line-color=00000000
+inside-color=11111bcc
+separator-color=00000000
+text-color=cdd6f4
+ring-ver-color=89b4fa
+inside-ver-color=11111bcc
+ring-wrong-color=f38ba8
+inside-wrong-color=11111bcc
+font=JetBrains Mono
+show-failed-attempts

@@ -29,7 +29,7 @@ export MOZ_ENABLE_WAYLAND=1
 # Snapshot all installed apps & configs into ~/dotfiles
 sync-rice() {
     dnf repoquery --userinstalled --qf "%{name}" > ~/dotfiles/packages.txt
-    cp -rf ~/.config/sway ~/.config/waybar ~/.config/foot ~/.config/fuzzel ~/dotfiles/.config/
+    cp -rf ~/.config/sway ~/.config/waybar ~/.config/foot ~/.config/fuzzel ~/.config/swaylock ~/dotfiles/.config/
     [ -f ~/.config/codium-flags.conf ] && cp -f ~/.config/codium-flags.conf ~/dotfiles/.config/
     [ -f ~/.config/VSCodium/User/settings.json ] && cp -f ~/.config/VSCodium/User/settings.json ~/dotfiles/.config/VSCodium/User/
     cp -rf ~/.local/bin/* ~/dotfiles/.local/bin/
